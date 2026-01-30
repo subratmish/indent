@@ -1,0 +1,84 @@
+openapi: 3.0.0
+info:
+  title: IMS Procurement API
+  description: API for the Inventory Management System Procurement Lifecycle.
+  version: 1.0.0
+paths:
+  /api/indent/submit:
+    post:
+      summary: Submit an Indent for Approval
+      description: Changes the status of an existing Draft indent to Pending_Approval and triggers a notification.
+      operationId: submitIndent
+      requestBody:
+        description: ID of the indent to submit.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - indentId
+              properties:
+                indentId:
+                  type: integer
+                  description: The ID of the indent to submit.
+                  example: 123
+      responses:
+        '200':
+          description: Indent successfully submitted.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                    example: "Indent 123 submitted successfully."
+                  status:
+                    type: string
+                    example: "Pending_Approval"
+        '400':
+          description: Invalid input or indent not in Draft state.
+        '404':
+          description: Indent not found.
+        '500':
+          description: Internal server error.
+
+  /api/reports/dashboard-stats:
+    get:
+      summary: Get Dashboard Statistics
+      description: Aggregates counts of expiring indents and top Purchase Orders.
+      operationId: getDashboardStats
+      responses:
+        '200':
+          description: Dashboard statistics retrieved successfully.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  expiringIndentsCount:
+                    type: integer
+                    description: Count of Indents expiring in less than 60 days.
+                    example: 5
+                  topPurchaseOrders:
+                    type: array
+                    description: Top 5 Purchase Orders by value.
+                    items:
+                      type: object
+                      properties:
+                        poId:
+                          type: integer
+                          example: 456
+                        supplierId:
+                          type: integer
+                          example: 10
+                        totalAmount:
+                          type: number
+                          format: double
+                          example: 15000.50
+                        status:
+                          type: string
+                          example: "Issued"
+        '500':
+          description: Internal server error.
