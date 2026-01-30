@@ -1,0 +1,19 @@
+<div class="app-container">
+  <aside class="sidebar">
+    <div class="logo">
+      <h1>IMS</h1>
+    </div>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/indents" routerLinkActive="active">Indents</a>
+      <a routerLink="/purchase-orders" routerLinkActive="active">Purchase Orders</a>
+      <a routerLink="/stock" routerLinkActive="active">Stock</a>
+      <a routerLink="/reports" routerLinkActive="active">Reports</a>
+      <a routerLink="/admin" routerLinkActive="active">Admin</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
