@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB', // Electric Royal Blue
+                        action: '#0D9488',  // Vibrant Teal
+                        navy: '#0f172a',    // Dark Navy
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '12px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 h-screen flex overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="w-64 bg-navy text-white flex flex-col shadow-xl z-20 hidden md:flex transition-all duration-300">
+        <div class="h-16 flex items-center px-6 border-b border-gray-700/50">
+             <div class="h-8 w-8 bg-primary rounded-lg flex items-center justify-center mr-3 shadow-lg shadow-primary/50">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+            </div>
+            <span class="text-xl font-bold tracking-tight">IMS Portal</span>
+        </div>
+
+        <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+            <a href="dashboard.html" class="flex items-center px-4 py-3 bg-primary text-white rounded-xl shadow-md transition-all">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path>
+                </svg>
+                Dashboard
+            </a>
+            <a href="indent_register.html" class="flex items-center px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl transition-colors group">
+                <svg class="w-5 h-5 mr-3 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path>
+                </svg>
+                Indent Register
+            </a>
+            <a href="indent_request_form.html" class="flex items-center px-4 py-3 text-gray-400 hover:bg-gray-800 hover:text-white rounded-xl transition-colors group">
+                <svg class="w-5 h-5 mr-3 group-hover:text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                </svg>
+                New Indent
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-700/50">
+            <div class="flex items-center p-2 rounded-xl hover:bg-gray-800 transition-colors cursor-pointer">
+                <div class="h-10 w-10 rounded-full bg-gradient-to-tr from-primary to-blue-400 flex items-center justify-center text-white font-bold ring-2 ring-navy">JD</div>
+                <div class="ml-3">
+                    <p class="text-sm font-medium text-white">John Doe</p>
+                    <p class="text-xs text-gray-400">Senior Manager</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="flex-1 flex flex-col overflow-hidden">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-6 z-10">
+            <div class="flex items-center md:hidden">
+                <button class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Search -->
+            <div class="hidden md:flex flex-1 max-w-lg ml-4">
+                <div class="relative w-full">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                         <svg class="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                        </svg>
+                    </span>
+                    <input type="text" class="block w-full pl-10 pr-3 py-2 border border-gray-200 rounded-full leading-5 bg-gray-50 placeholder-gray-400 focus:outline-none focus:bg-white focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm transition-colors" placeholder="Search indents, POs, or materials...">
+                </div>
+            </div>
+
+            <!-- Right Header Actions -->
+            <div class="flex items-center space-x-4">
+                <button class="p-2 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 relative transition-colors">
+                     <span class="absolute top-2 right-2 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-white"></span>
+                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 p-6">
+            <div class="mb-8">
+                <h1 class="text-2xl font-bold text-gray-900">Dashboard Overview</h1>
+                <p class="text-gray-500">Welcome back, here's what's happening today.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+                 <!-- Stats Cards -->
+                 <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-shadow hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Pending Indents</p>
+                            <h3 class="text-3xl font-bold text-gray-900 mt-2">12</h3>
+                        </div>
+                        <div class="p-2 bg-blue-50 rounded-lg text-primary">
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm text-green-600">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                        <span class="font-medium">+2 new</span>
+                        <span class="text-gray-400 ml-1">since yesterday</span>
+                    </div>
+                 </div>
+
+                 <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-shadow hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Active POs</p>
+                            <h3 class="text-3xl font-bold text-gray-900 mt-2">8</h3>
+                        </div>
+                        <div class="p-2 bg-green-50 rounded-lg text-green-600">
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm text-gray-400">
+                        <span>All on schedule</span>
+                    </div>
+                 </div>
+
+                 <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-100 transition-shadow hover:shadow-md">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-sm font-medium text-gray-500">Budget Utilized</p>
+                            <h3 class="text-3xl font-bold text-gray-900 mt-2">74%</h3>
+                        </div>
+                        <div class="p-2 bg-yellow-50 rounded-lg text-yellow-600">
+                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="mt-4 flex items-center text-sm text-gray-400">
+                        <div class="w-full bg-gray-100 rounded-full h-1.5">
+                            <div class="bg-yellow-500 h-1.5 rounded-full" style="width: 74%"></div>
+                        </div>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- Content Split -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Widget: DP Expiry (Donut Chart) -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6 flex flex-col">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">DP Expiry Status</h3>
+                    <div class="flex-1 flex flex-col items-center justify-center py-4">
+                        <!-- CSS Donut Chart -->
+                        <div class="relative w-56 h-56 rounded-full shadow-inner" style="background: conic-gradient(#ef4444 0% 15%, #f59e0b 15% 45%, #2563EB 45% 100%);">
+                            <div class="absolute inset-5 bg-white rounded-full flex items-center justify-center flex-col shadow-sm">
+                                <span class="text-4xl font-bold text-gray-900">145</span>
+                                <span class="text-sm text-gray-500 uppercase tracking-wide font-medium">Total Items</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 mt-4 border-t border-gray-100 pt-4">
+                        <div class="flex flex-col items-center">
+                            <div class="flex items-center mb-1">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-600 mr-2"></span>
+                                <span class="text-sm font-medium text-gray-900">55%</span>
+                            </div>
+                            <span class="text-xs text-gray-500">> 90 Days</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="flex items-center mb-1">
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500 mr-2"></span>
+                                <span class="text-sm font-medium text-gray-900">30%</span>
+                            </div>
+                            <span class="text-xs text-gray-500">< 60 Days</span>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="flex items-center mb-1">
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-500 mr-2"></span>
+                                <span class="text-sm font-medium text-gray-900">15%</span>
+                            </div>
+                            <span class="text-xs text-gray-500">Expired</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Widget: Completing POs (Progress List) -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-bold text-gray-900">Completing POs</h3>
+                        <a href="#" class="text-sm font-medium text-primary hover:text-blue-700 hover:underline">View All</a>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Item 1 -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <h4 class="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">PO-2023-8842</h4>
+                                    <p class="text-xs text-gray-500">Steel Fasteners <span class="text-gray-300">|</span> ABC Corp</p>
+                                </div>
+                                <span class="text-sm font-bold text-action">92%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-action h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 92%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item 2 -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <h4 class="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">PO-2023-9102</h4>
+                                    <p class="text-xs text-gray-500">Lubricants Batch 4 <span class="text-gray-300">|</span> PetroShell</p>
+                                </div>
+                                <span class="text-sm font-bold text-blue-600">75%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-blue-500 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 75%"></div>
+                            </div>
+                        </div>
+
+                         <!-- Item 3 -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <h4 class="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">PO-2023-7731</h4>
+                                    <p class="text-xs text-gray-500">Safety Signal Units <span class="text-gray-300">|</span> SigTech</p>
+                                </div>
+                                <span class="text-sm font-bold text-amber-500">45%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-amber-400 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 45%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Item 4 -->
+                        <div class="group">
+                            <div class="flex justify-between items-end mb-2">
+                                <div>
+                                    <h4 class="text-sm font-semibold text-gray-900 group-hover:text-primary transition-colors">PO-2023-6629</h4>
+                                    <p class="text-xs text-gray-500">Concrete Sleepers <span class="text-gray-300">|</span> BuildStrong</p>
+                                </div>
+                                <span class="text-sm font-bold text-gray-500">20%</span>
+                            </div>
+                            <div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+                                <div class="bg-gray-400 h-2.5 rounded-full transition-all duration-1000 ease-out" style="width: 20%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

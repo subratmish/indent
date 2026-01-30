@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IMS - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB', // Electric Royal Blue
+                        action: '#0D9488',  // Vibrant Teal
+                        navy: '#0f172a',    // Dark Navy for sidebar
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'xl': '12px',
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="h-screen bg-gray-50 flex overflow-hidden">
+
+    <!-- Left Side: Image with Overlay -->
+    <div class="hidden lg:flex lg:w-1/2 relative bg-gray-900">
+        <!-- Abstract Railway Image -->
+        <img src="https://images.unsplash.com/photo-1474487548417-781cb714c223?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80"
+             alt="Railway Industrial"
+             class="absolute inset-0 w-full h-full object-cover opacity-60">
+
+        <!-- Blue Gradient Overlay -->
+        <div class="absolute inset-0 bg-gradient-to-br from-primary/90 to-blue-900/90 mix-blend-multiply"></div>
+
+        <!-- Branding Content -->
+        <div class="relative z-10 p-12 flex flex-col justify-end h-full text-white">
+            <div class="mb-6">
+                 <!-- Logo Placeholder -->
+                 <div class="h-12 w-12 bg-white/20 backdrop-blur-sm rounded-xl flex items-center justify-center mb-4">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold mb-2 tracking-tight">Indent Management System</h1>
+                <p class="text-lg text-blue-100 max-w-md">Streamlining railway enterprise operations with efficiency, transparency, and trust.</p>
+            </div>
+            <div class="text-sm text-blue-200 border-t border-blue-400/30 pt-6">
+                &copy; 2023 Railway Enterprise. All rights reserved.
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Side: Login Form -->
+    <div class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-white">
+        <div class="w-full max-w-md">
+            <div class="mb-10">
+                <h2 class="text-3xl font-bold text-gray-900">Welcome back</h2>
+                <p class="text-gray-500 mt-2">Please sign in to access your dashboard.</p>
+            </div>
+
+            <form class="space-y-6">
+                <!-- Email Field -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email address</label>
+                    <div class="mt-2">
+                        <input type="email" name="email" id="email"
+                               class="block w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-transparent transition-all sm:text-sm outline-none"
+                               placeholder="user@railway.com">
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <div class="mt-2">
+                        <input type="password" name="password" id="password"
+                               class="block w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-primary focus:border-transparent transition-all sm:text-sm outline-none"
+                               placeholder="••••••••">
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox"
+                               class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+                    </div>
+
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-primary hover:text-blue-700">Forgot password?</a>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <!-- Main Sign In Button -->
+                    <button type="button" class="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-xl shadow-sm text-sm font-semibold text-white bg-primary hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors">
+                        Sign in
+                    </button>
+
+                    <!-- Divider -->
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-white text-gray-500">Or</span>
+                        </div>
+                    </div>
+
+                    <!-- Corporate ID Button -->
+                    <button type="button" class="w-full flex justify-center items-center py-3.5 px-4 border border-gray-200 rounded-xl shadow-sm bg-white text-sm font-semibold text-gray-700 hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors">
+                        <svg class="h-5 w-5 mr-2 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        Sign in with Corporate ID
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
